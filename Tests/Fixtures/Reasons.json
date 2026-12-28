@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/Ebay OAuth/Ebay.OAuth.swift metadata precondition",
+    "digest": "c067be191856a1f3-66a7faaf9a45f5a7",
+    "claim": "safe",
+    "reason": "It is not reached: Issuer refuses an address without https or with a query, and Endpoint one without https or a host. service is written out for the two environments and is neither. The test 'an application token is one form with the client in the header' makes a login in both.",
+    "writer": 10700
+  }
+]

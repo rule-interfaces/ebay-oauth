@@ -33,13 +33,14 @@
             Self.record("Ebay.OAuth.Redirect.init(_:)", expected: 0) {
                 do throws(IETF.RFC.`6749`.Error) { Benchmark.consume(try Ebay.OAuth.Redirect("Some_Company-SomeComp-App-PRD-abcdef")) } catch {}
             }
-            Self.record("Ebay.OAuth.init(in:as:secret:over:wall:)", expected: 7) {
+            Self.record("Ebay.OAuth.init(in:as:secret:over:wall:)", expected: 6) {
                 Benchmark.consume(Ebay.OAuth(in: .sandbox, as: identifier, secret: secret, over: network, wall: wall))
             }
             Self.record("Ebay.OAuth.credential(refreshing:in:)", expected: 2) { Benchmark.consume(login.credential(refreshing: refresh, in: store)) }
             Self.record("Ebay.OAuth.credential(for:in:)", expected: 2) { Benchmark.consume(login.credential(for: scope, in: store)) }
             Self.record("Ebay.OAuth.credential(in:)", expected: 2) { Benchmark.consume(login.credential(in: store)) }
-            Self.record("Ebay.OAuth.consent(to:redirect:prompt:using:)", expected: 20) {
+            // CEILING: The state, the query and the address are each made for this one consent.
+            Self.record("Ebay.OAuth.consent(to:redirect:prompt:using:)", expected: 16) {
                 var generator = Fixed()
                 do throws(OAuth.Error) { Benchmark.consume(try login.consent(to: scope, redirect: redirect, using: &generator)) } catch {}
             }
@@ -47,10 +48,11 @@
                 do throws(IETF.RFC.`9110`.Field.Error) { Benchmark.consume(try Ebay.OAuth.Family.order.field(for: token)) } catch {}
             }
             Self.record("HTTP.Client.authorized(by:for:)", expected: 4) { Benchmark.consume(network.authorized(by: credential, for: .trading)) }
-            await Self.record("Ebay.OAuth.token(by:)", expected: 22) {
+            // CEILING: The request body, its headers and the answer read from JSON are each made for this one request.
+            await Self.record("Ebay.OAuth.token(by:)", expected: 24) {
                 do throws(OAuth.Error) { Benchmark.consume(try await login.token(by: .refresh(refresh))) } catch {}
             }
-            await Self.record("Ebay.OAuth.token(for:answer:)", expected: 30) {
+            await Self.record("Ebay.OAuth.token(for:answer:)", expected: 27) {
                 do throws(OAuth.Error) { Benchmark.consume(try await login.token(for: consent, answer: back)) } catch {}
             }
         }
