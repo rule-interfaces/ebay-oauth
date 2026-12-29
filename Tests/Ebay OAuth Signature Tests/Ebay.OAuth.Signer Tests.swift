@@ -87,6 +87,16 @@
             }
         }
 
+        @Test func `a client signs only the requests it is told to sign`() async throws {
+            let network = HTTP.Client.answered { request in
+                IETF.RFC.`9110`.Message.Response(status: request.headers[.init(unchecked: "Signature")].isEmpty ? .noContent : .ok)
+            }
+            let signer = try Example.edwards.signer(.edwards)
+            let client = network.signed(by: signer, wall: Clock.Wall(fixed: Self.now)) { $0.method == .post }
+            #expect(try await client.send(Self.request(content: Example.body)).status == .ok)
+            #expect(try await client.send(Self.request(.get, content: nil)).status == .noContent)
+        }
+
         @Test(arguments: [Example.edwards, .rsa])
         func `no private key is in what is printed, reflected or dumped`(_ example: Example) throws {
             let signer = try example.signer(example)

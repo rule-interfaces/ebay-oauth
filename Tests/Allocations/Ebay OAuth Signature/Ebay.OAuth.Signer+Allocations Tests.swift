@@ -46,7 +46,7 @@
                 Benchmark.consume(signed)
             }
             // CEILING: The client it returns holds closures, each with the signer and the clock it captures.
-            Self.record("HTTP.Client.signed(by:wall:)", expected: 7) { Benchmark.consume(network.signed(by: signer, wall: Clock.Wall(fixed: now))) }
+            Self.record("HTTP.Client.signed(by:wall:where:)", expected: 7) { Benchmark.consume(network.signed(by: signer, wall: Clock.Wall(fixed: now))) }
         }
     }
 #endif
