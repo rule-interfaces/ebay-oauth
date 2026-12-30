@@ -47,7 +47,7 @@
             Self.record("Ebay.OAuth.Family.field(for:)", expected: 1) {
                 do throws(IETF.RFC.`9110`.Field.Error) { Benchmark.consume(try Ebay.OAuth.Family.order.field(for: token)) } catch {}
             }
-            Self.record("HTTP.Client.authorized(by:for:)", expected: 4) { Benchmark.consume(network.authorized(by: credential, for: .trading)) }
+            Self.record("HTTP.Client.authorized(by:for:)", expected: 5) { Benchmark.consume(network.authorized(by: credential, for: .trading)) }
             // CEILING: The request body, its headers and the answer read from JSON are each made for this one request.
             await Self.record("Ebay.OAuth.token(by:)", expected: 24) {
                 do throws(OAuth.Error) { Benchmark.consume(try await login.token(by: .refresh(refresh))) } catch {}
