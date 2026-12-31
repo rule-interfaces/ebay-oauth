@@ -1,6 +1,7 @@
-import Byte_Test_Support
 public import Ebay_OAuth
-import IETF_RFC_9110
+public import HTTP_Client
+public import IETF_RFC_6749
+import OAuth_Test_Support
 
 extension Ebay.OAuth {
     public static func invented(in environment: Environment = .sandbox, over client: HTTP.Client, wall: Clock.Wall) throws(IETF.RFC.`6749`.Error) -> Self {
@@ -18,8 +19,7 @@ extension Ebay.OAuth {
         granting response: IETF.RFC.`6749`.Token.Response,
         wall: Clock.Wall
     ) throws(IETF.RFC.`6749`.Error) -> Self {
-        let content = response.encoded().map(Byte.init(bitPattern:))
-        return try invented(in: environment, over: .answered { _ in IETF.RFC.`9110`.Message.Response(status: .ok, content: content) }, wall: wall)
+        try invented(in: environment, over: .granting(response), wall: wall)
     }
 
     public static func invented(
@@ -27,7 +27,6 @@ extension Ebay.OAuth {
         refusing error: IETF.RFC.`6749`.Token.Error,
         wall: Clock.Wall
     ) throws(IETF.RFC.`6749`.Error) -> Self {
-        let content = error.encoded().map(Byte.init(bitPattern:))
-        return try invented(in: environment, over: .answered { _ in IETF.RFC.`9110`.Message.Response(status: error.status(), content: content) }, wall: wall)
+        try invented(in: environment, over: .refusing(error), wall: wall)
     }
 }

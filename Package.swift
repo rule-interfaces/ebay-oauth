@@ -84,8 +84,7 @@ let package = Package(
             name: "Ebay OAuth Test Support",
             dependencies: [
                 .target(name: "Ebay OAuth"),
-                .product(name: "Byte Test Support", package: "byte"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "OAuth Test Support", package: "oauth"),
             ]
         ),
         .testTarget(
