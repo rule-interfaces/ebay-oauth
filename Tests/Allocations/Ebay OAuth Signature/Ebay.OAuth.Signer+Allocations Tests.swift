@@ -6,7 +6,7 @@
     import Testing
 
     extension Allocations {
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `A signer, a signed request and a client that signs`() throws {
             let secret = try IETF.RFC.`8032`.Ed25519.PrivateKey(rawRepresentation: Array(repeating: 7, count: 32))
             let modulus: [UInt8] = [

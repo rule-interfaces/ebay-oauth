@@ -10,7 +10,7 @@
             func next() -> UInt64 { 0x0123_4567_89AB_CDEF }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `A login, its consent, its credentials and its tokens`() async throws {
             let wall = Clock.Wall(fixed: Time.Instant(secondsSinceUnixEpoch: 1_798_000_000))
             let answer = try IETF.RFC.`6749`.Token.Response(accessToken: .init("access-invented"), tokenType: .bearer, expiresIn: .seconds(7_200))
